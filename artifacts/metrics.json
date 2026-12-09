@@ -1,0 +1,659 @@
+{
+  "dataset": {
+    "n_samples": 178,
+    "n_features": 13,
+    "feature_order": [
+      "alcohol",
+      "malic_acid",
+      "ash",
+      "alcalinity_of_ash",
+      "magnesium",
+      "total_phenols",
+      "flavanoids",
+      "nonflavanoid_phenols",
+      "proanthocyanins",
+      "color_intensity",
+      "hue",
+      "od280/od315_of_diluted_wines",
+      "proline"
+    ],
+    "target_names": [
+      "class_0",
+      "class_1",
+      "class_2"
+    ],
+    "missing_by_column": {
+      "alcohol": 0,
+      "malic_acid": 0,
+      "ash": 0,
+      "alcalinity_of_ash": 0,
+      "magnesium": 0,
+      "total_phenols": 0,
+      "flavanoids": 0,
+      "nonflavanoid_phenols": 0,
+      "proanthocyanins": 0,
+      "color_intensity": 0,
+      "hue": 0,
+      "od280/od315_of_diluted_wines": 0,
+      "proline": 0,
+      "target": 0
+    },
+    "duplicate_rows": 0,
+    "duplicate_predictor_rows": 0,
+    "class_counts": {
+      "class_0": 59,
+      "class_1": 71,
+      "class_2": 48
+    },
+    "train_class_counts": {
+      "class_0": 47,
+      "class_1": 57,
+      "class_2": 38
+    },
+    "test_class_counts": {
+      "class_0": 12,
+      "class_1": 14,
+      "class_2": 10
+    }
+  },
+  "split": {
+    "test_size": 0.2,
+    "stratified": true,
+    "random_state": 42
+  },
+  "cv": {
+    "n_splits": 5,
+    "stratified": true,
+    "shuffle": true,
+    "random_state": 42
+  },
+  "cross_validation": {
+    "most_frequent": {
+      "accuracy": {
+        "mean": 0.4012315270935961,
+        "std": 0.011467097878802741,
+        "fold_scores": [
+          0.41379310344827586,
+          0.41379310344827586,
+          0.39285714285714285,
+          0.39285714285714285,
+          0.39285714285714285
+        ]
+      },
+      "f1_macro": {
+        "mean": 0.19086929330831767,
+        "std": 0.0038821277788567013,
+        "fold_scores": [
+          0.19512195121951217,
+          0.19512195121951217,
+          0.18803418803418803,
+          0.18803418803418803,
+          0.18803418803418803
+        ]
+      }
+    },
+    "logistic_regression": {
+      "accuracy": {
+        "mean": 0.9790640394088669,
+        "std": 0.030984595136475685,
+        "fold_scores": [
+          0.9310344827586207,
+          1.0,
+          1.0,
+          1.0,
+          0.9642857142857143
+        ]
+      },
+      "f1_macro": {
+        "mean": 0.9796369712159185,
+        "std": 0.030503057155132206,
+        "fold_scores": [
+          0.9316017316017314,
+          1.0,
+          1.0,
+          1.0,
+          0.9665831244778613
+        ]
+      }
+    },
+    "unscaled_knn_5": {
+      "accuracy": {
+        "mean": 0.7046798029556651,
+        "std": 0.04320361338440114,
+        "fold_scores": [
+          0.6551724137931034,
+          0.6896551724137931,
+          0.75,
+          0.6785714285714286,
+          0.75
+        ]
+      },
+      "f1_macro": {
+        "mean": 0.6850370480439131,
+        "std": 0.038356063971087505,
+        "fold_scores": [
+          0.6569200779727096,
+          0.6604554865424431,
+          0.7359914938862308,
+          0.6551515151515152,
+          0.7166666666666667
+        ]
+      }
+    },
+    "scaled_knn_3": {
+      "accuracy": {
+        "mean": 0.9369458128078818,
+        "std": 0.02842400815948585,
+        "fold_scores": [
+          0.896551724137931,
+          0.9310344827586207,
+          0.9642857142857143,
+          0.9642857142857143,
+          0.9285714285714286
+        ]
+      },
+      "f1_macro": {
+        "mean": 0.9387137183422013,
+        "std": 0.02986132294673387,
+        "fold_scores": [
+          0.8935574229691877,
+          0.9393939393939394,
+          0.9665831244778613,
+          0.9645191409897292,
+          0.929514963880289
+        ]
+      }
+    },
+    "scaled_knn_5": {
+      "accuracy": {
+        "mean": 0.9507389162561577,
+        "std": 0.03943772034878303,
+        "fold_scores": [
+          0.896551724137931,
+          1.0,
+          0.9642857142857143,
+          0.9285714285714286,
+          0.9642857142857143
+        ]
+      },
+      "f1_macro": {
+        "mean": 0.9512477271610399,
+        "std": 0.04076646025306694,
+        "fold_scores": [
+          0.8935574229691877,
+          1.0,
+          0.9665831244778613,
+          0.929514963880289,
+          0.9665831244778613
+        ]
+      }
+    },
+    "scaled_knn_7": {
+      "accuracy": {
+        "mean": 0.9578817733990148,
+        "std": 0.04530279168876678,
+        "fold_scores": [
+          0.896551724137931,
+          1.0,
+          1.0,
+          0.9285714285714286,
+          0.9642857142857143
+        ]
+      },
+      "f1_macro": {
+        "mean": 0.9579311022654675,
+        "std": 0.04627604485159346,
+        "fold_scores": [
+          0.8935574229691877,
+          1.0,
+          1.0,
+          0.929514963880289,
+          0.9665831244778613
+        ]
+      }
+    },
+    "scaled_knn_9": {
+      "accuracy": {
+        "mean": 0.9507389162561577,
+        "std": 0.03943772034878303,
+        "fold_scores": [
+          0.896551724137931,
+          1.0,
+          0.9642857142857143,
+          0.9285714285714286,
+          0.9642857142857143
+        ]
+      },
+      "f1_macro": {
+        "mean": 0.9512477271610399,
+        "std": 0.04076646025306694,
+        "fold_scores": [
+          0.8935574229691877,
+          1.0,
+          0.9665831244778613,
+          0.929514963880289,
+          0.9665831244778613
+        ]
+      }
+    },
+    "scaled_knn_11": {
+      "accuracy": {
+        "mean": 0.9578817733990148,
+        "std": 0.04530279168876678,
+        "fold_scores": [
+          0.896551724137931,
+          1.0,
+          1.0,
+          0.9285714285714286,
+          0.9642857142857143
+        ]
+      },
+      "f1_macro": {
+        "mean": 0.9579311022654675,
+        "std": 0.04627604485159346,
+        "fold_scores": [
+          0.8935574229691877,
+          1.0,
+          1.0,
+          0.929514963880289,
+          0.9665831244778613
+        ]
+      }
+    }
+  },
+  "selected_knn": "scaled_knn_7",
+  "selected_model": "logistic_regression",
+  "held_out": {
+    "most_frequent": {
+      "accuracy": 0.3888888888888889,
+      "correct": 14,
+      "total": 36,
+      "accuracy_wilson_95_ci": [
+        0.24784873065371,
+        0.5513554090339485
+      ],
+      "macro_f1": 0.18666666666666668,
+      "per_class": {
+        "class_0": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 12.0
+        },
+        "class_1": {
+          "precision": 0.3888888888888889,
+          "recall": 1.0,
+          "f1-score": 0.56,
+          "support": 14.0
+        },
+        "class_2": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 10.0
+        }
+      },
+      "confusion_matrix_labels": [
+        "class_0",
+        "class_1",
+        "class_2"
+      ],
+      "confusion_matrix": [
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          10,
+          0
+        ]
+      ],
+      "misclassifications": [
+        {
+          "dataset_row": 10,
+          "actual": "class_0",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 134,
+          "actual": "class_2",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 28,
+          "actual": "class_0",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 51,
+          "actual": "class_0",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 7,
+          "actual": "class_0",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 166,
+          "actual": "class_2",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 143,
+          "actual": "class_2",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 42,
+          "actual": "class_0",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 130,
+          "actual": "class_2",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 14,
+          "actual": "class_0",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 20,
+          "actual": "class_0",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 38,
+          "actual": "class_0",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 22,
+          "actual": "class_0",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 18,
+          "actual": "class_0",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 58,
+          "actual": "class_0",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 132,
+          "actual": "class_2",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 155,
+          "actual": "class_2",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 48,
+          "actual": "class_0",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 176,
+          "actual": "class_2",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 177,
+          "actual": "class_2",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 164,
+          "actual": "class_2",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        },
+        {
+          "dataset_row": 173,
+          "actual": "class_2",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.0,
+            "class_1": 1.0,
+            "class_2": 0.0
+          }
+        }
+      ]
+    },
+    "logistic_regression": {
+      "accuracy": 0.9722222222222222,
+      "correct": 35,
+      "total": 36,
+      "accuracy_wilson_95_ci": [
+        0.8583028134672613,
+        0.9950795928601895
+      ],
+      "macro_f1": 0.9709618874773139,
+      "per_class": {
+        "class_0": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 12.0
+        },
+        "class_1": {
+          "precision": 0.9333333333333333,
+          "recall": 1.0,
+          "f1-score": 0.9655172413793104,
+          "support": 14.0
+        },
+        "class_2": {
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1-score": 0.9473684210526315,
+          "support": 10.0
+        }
+      },
+      "confusion_matrix_labels": [
+        "class_0",
+        "class_1",
+        "class_2"
+      ],
+      "confusion_matrix": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          1,
+          9
+        ]
+      ],
+      "misclassifications": [
+        {
+          "dataset_row": 134,
+          "actual": "class_2",
+          "predicted": "class_1",
+          "probabilities": {
+            "class_0": 0.007051465670410755,
+            "class_1": 0.5404229885878284,
+            "class_2": 0.4525255457417608
+          }
+        }
+      ]
+    },
+    "scaled_knn_7": {
+      "accuracy": 1.0,
+      "correct": 36,
+      "total": 36,
+      "accuracy_wilson_95_ci": [
+        0.9035813714055363,
+        1.0
+      ],
+      "macro_f1": 1.0,
+      "per_class": {
+        "class_0": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 12.0
+        },
+        "class_1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 14.0
+        },
+        "class_2": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 10.0
+        }
+      },
+      "confusion_matrix_labels": [
+        "class_0",
+        "class_1",
+        "class_2"
+      ],
+      "confusion_matrix": [
+        [
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          10
+        ]
+      ],
+      "misclassifications": []
+    }
+  }
+}
