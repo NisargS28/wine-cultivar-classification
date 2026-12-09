@@ -31,6 +31,23 @@ Supply raw values in the units used by the Wine dataset. The CLI requires exactl
 
 Only load trusted joblib files and use the dependency versions listed in `requirements.txt` with the included artifact. [Model persistence documentation](https://scikit-learn.org/stable/model_persistence.html)
 
+## FastAPI bonus
+
+After installing the requirements, start the local API from the project folder. It loads `model.joblib` at startup.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
+```
+
+On macOS or Linux, use `./.venv/bin/python` in place of `.\.venv\Scripts\python.exe`. Open [interactive API docs](http://127.0.0.1:8000/docs) or send the following request from a second PowerShell window.
+
+```powershell
+$body = '{"measurements":[14.23,1.71,2.43,15.6,127,2.8,3.06,0.28,2.29,5.64,1.04,3.92,1065]}'
+Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/predict' -ContentType 'application/json' -Body $body | ConvertTo-Json -Depth 3
+```
+
+`POST /predict` accepts 13 finite JSON numbers in the feature order above. The example returns HTTP 200 with `cultivar_id` equal to `0` and probabilities keyed by `"0"`, `"1"` and `"2"`. Invalid requests return HTTP 422. The API and CLI share the same prediction code. [FastAPI request body documentation](https://fastapi.tiangolo.com/tutorial/body/)
+
 ## Exploration
 
 [The first 10 rows](artifacts/first_10_rows.txt) show all 13 measurements and the target for dataset rows 0–9. All ten belong to `class_0`, so this preview illustrates the dataset's ordering. The full dataset contains 178 rows and has zero missing values, duplicate rows or duplicate predictor vectors.

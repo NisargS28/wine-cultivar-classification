@@ -9,6 +9,7 @@ import joblib
 import pandas as pd
 
 
+MODEL_PATH = Path(__file__).resolve().with_name("model.joblib")
 FEATURE_ORDER = (
     "alcohol",
     "malic_acid",
@@ -36,6 +37,30 @@ def finite_float(value):
     return number
 
 
+def load_pipeline(path=MODEL_PATH):
+    """Load the saved model and verify its input schema."""
+    if not path.is_file():
+        raise FileNotFoundError(f"model file {path} was not found. Run python train.py first")
+    model = joblib.load(path)
+    if tuple(getattr(model, "feature_names_in_", ())) != FEATURE_ORDER:
+        raise ValueError("the model does not use the expected Wine feature order")
+    return model
+
+
+def predict_cultivar(model, measurements):
+    """Run the saved pipeline on one row of validated measurements."""
+    row = pd.DataFrame([measurements], columns=FEATURE_ORDER)
+    cultivar_id = int(model.predict(row)[0])
+    probabilities = model.predict_proba(row)[0]
+    return {
+        "cultivar_id": cultivar_id,
+        "probabilities": {
+            str(class_id): float(probability)
+            for class_id, probability in zip(model.classes_, probabilities)
+        },
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
@@ -47,26 +72,15 @@ def main():
     parser.add_argument(
         "--model",
         type=Path,
-        default=Path(__file__).resolve().with_name("model.joblib"),
+        default=MODEL_PATH,
         help="path to a trusted model.joblib file (default: beside predict.py)",
     )
     args = parser.parse_args()
-    if not args.model.is_file():
-        parser.error(f"model file {args.model} was not found. Run python train.py first")
-    model = joblib.load(args.model)
-    if tuple(getattr(model, "feature_names_in_", ())) != FEATURE_ORDER:
-        parser.error("the model does not use the expected Wine feature order")
-
-    measurements = pd.DataFrame([args.measurements], columns=FEATURE_ORDER)
-    cultivar_id = int(model.predict(measurements)[0])
-    probabilities = model.predict_proba(measurements)[0]
-    result = {
-        "cultivar_id": cultivar_id,
-        "probabilities": {
-            str(class_id): float(probability)
-            for class_id, probability in zip(model.classes_, probabilities)
-        },
-    }
+    try:
+        model = load_pipeline(args.model)
+    except (FileNotFoundError, ValueError) as error:
+        parser.error(str(error))
+    result = predict_cultivar(model, args.measurements)
     print(json.dumps(result, indent=2, allow_nan=False))
 
 
