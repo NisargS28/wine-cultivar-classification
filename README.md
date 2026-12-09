@@ -123,4 +123,8 @@ With standardization, a consistent positive unit conversion applied to both trai
 
 For the example input, the saved logistic regression predicts cultivar 0. Changing only color intensity from 5.64 to 56.4 makes it predict cultivar 2. This experiment uses a training record as a demonstration of a unit mismatch.
 
+## AI Assistance Disclosure
 
+AI-assisted tools were used during the development process for conceptual clarification, debugging support, code review, and documentation refinement. These tools served as supplementary development resources.
+
+The implementation, model selection, evaluation methodology, and interpretation of results were reviewed and validated by me. 
